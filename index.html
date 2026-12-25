@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fati Immobilier</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,Arial;background:#f5efe3;color:#3e2723}
+header{background:#3b2416;color:#e8d5b5;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:9}
+.logo{font-weight:bold;font-size:19px}.logo span{display:block;font-size:11px;letter-spacing:3px;color:#c8a165}
+.tel{background:#d9a441;color:#2b1a0e;padding:9px 14px;border-radius:25px;text-decoration:none;font-weight:bold;font-size:14px}
+.hero{background:linear-gradient(#2b1a0ecc,#2b1a0ee6),url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1400') center/cover;color:#fff;text-align:center;padding:55px 16px 35px}
+.badge{display:inline-block;border:1px solid #c8a165;color:#e8d5b5;border-radius:30px;padding:8px 16px;letter-spacing:2px;font-size:12px}
+.hero h1{font-size:38px;line-height:1.15;margin:22px 0 12px}
+.hero p{font-family:Arial;color:#eee;line-height:1.6}
+.actions a{display:inline-block;margin:6px;padding:13px 20px;border-radius:30px;text-decoration:none;font-weight:bold;font-family:Arial}
+.gold{background:#d9a441;color:#2b1a0e}.outline{border:1px solid #c8a165;color:#fff}
+.search{background:#fffaf0;color:#3e2723;border-radius:18px;padding:16px;max-width:900px;margin:28px auto 0;text-align:left;font-family:Arial;box-shadow:0 10px 30px #0005}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:3px solid #d9a441;padding-bottom:12px}
+.tabs button{border:0;background:transparent;padding:10px 14px;border-radius:10px;font-weight:bold;cursor:pointer}
+.tabs button.on{background:#3b2416;color:#fff}
+.f{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+label{font-size:13px;font-weight:bold}select,input{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;margin-top:5px;background:#fff}
+.go{background:#d9a441;border:0;padding:15px;border-radius:10px;font-weight:bold;font-size:16px;width:100%}
+.sec{padding:35px 16px;text-align:center}.sec h2{color:#5d3a1a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;max-width:1100px;margin:auto}
+.card{background:#fffaf0;border-radius:18px;overflow:hidden;box-shadow:0 5px 20px #0002;text-align:left;font-family:Arial}
+.card img{width:100%;height:200px;object-fit:cover}.card div{padding:15px}
+.price{color:#8d5a2b;font-weight:bold;font-size:19px}.tag{background:#8d5a2b;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px}
+footer{background:#3b2416;color:#fff;text-align:center;padding:35px 15px;font-family:Arial}
+footer a{color:#fff;text-decoration:none;display:inline-block;margin:6px;padding:12px 18px;border-radius:10px;font-weight:bold}
+.wa{position:fixed;bottom:18px;right:18px;background:#25D366;color:#fff!important;border-radius:50px!important;z-index:10}
+details{background:#fffaf0;margin:8px auto;max-width:700px;padding:14px;border-radius:12px;text-align:left;font-family:Arial}
+@media(min-width:700px){.f{grid-template-columns:1fr 1fr 1fr}.hero h1{font-size:54px}}
+</style></head><body>
+
+<header>
+<div class="logo">🏡 FATI<span>IMMOBILIER</span></div>
+<a class="tel" href="tel:+212704447856">📞 +212 7 04 44 78 56</a>
+</header>
+
+<section class="hero">
+<div class="badge">● CASABLANCA • BOUSKOURA • PARTOUT AU MAROC</div>
+<h1>Trouvez votre bien à Casablanca, Bouskoura et partout au Maroc</h1>
+<p>Villas de prestige, appartements haut standing, terrains et dépôts à Casablanca, Bouskoura, Marrakech, Rabat, Tanger et dans tout le Royaume.</p>
+<div class="actions">
+<a class="gold" href="tel:+212704447856">📞 Appeler l'agence</a>
+<a class="outline" href="https://wa.me/212704447856">💬 WhatsApp Direct</a>
+<a class="outline" href="https://wa.me/212704447856?text=Bonjour,%20je%20veux%20une%20estimation">Estimation →</a>
+</div>
+
+<div class="search">
+<div class="tabs">
+<button class="on" onclick="tab(this,'')">Tous les biens</button>
+<button onclick="tab(this,'Vente')">Acheter</button>
+<button onclick="tab(this,'Location')">Louer</button>
+<button onclick="tab(this,'Terrain')">Terrains</button>
+</div>
+<div class="f">
+<div><label>Type de bien</label><select id="type"><option value="">Tous les types</option><option>Appartement</option><option>Villa</option><option>Terrain</option><option>Dépôt</option><option>Maison</option></select></div>
+<div><label>Ville</label><select id="ville"><option value="">Toutes les villes (Maroc)</option><option>Casablanca</option><option>Bouskoura</option><option>Rabat</option><option>Marrakech</option><option>Tanger</option><option>Agadir</option><option>Fès</option><option>Meknès</option><option>Oujda</option><option>Kénitra</option><option>El Jadida</option><option>Mohammedia</option><option>Dar Bouazza</option></select></div>
+<div><label>Quartier / Secteur</label><input id="quartier" placeholder="Ex: Maârif, Anfa..."></div>
+<div><label>Budget max (MAD)</label><input id="budget" type="number" placeholder="ex: 6000000"></div>
+<div><label>Surface min (m²)</label><input id="surface" type="number" placeholder="ex: 120"></div>
+<div><label>&nbsp;</label><button class="go" onclick="chercher()">🔍 Rechercher</button></div>
+</div></div>
+</section>
+
+<section class="sec" id="biens"><h2>Nos biens</h2><div class="grid" id="grid"></div>
+<p id="rien" style="display:none;font-family:Arial">Aucun bien trouvé, contactez-nous sur WhatsApp.</p></section>
+
+<section class="sec"><h2>📍 Villes et Quartiers</h2>
+<details><summary><b>Casablanca</b></summary><p>Maârif, Anfa, Bourgogne, Aïn Chock, Aïn Sebaâ, Sidi Bernoussi, Hay Mohammadi, Sidi Moumen, Lissasfa, Bouskoura, Dar Bouazza, Mohammedia</p></details>
+<details><summary><b>Rabat - Salé - Témara</b></summary><p>Agdal, Souissi, Hassan, Yacoub El Mansour, Salé Al Jadida, Témara, Harhoura</p></details>
+<details><summary><b>Marrakech - Agadir - Tanger</b></summary><p>Guéliz, Massira, M'Hamid, Targa, Hay Salam, Talborjt, Malabata, Béni Makada</p></details>
+<details><summary><b>Autres villes</b></summary><p>Fès, Meknès, Oujda, Kénitra, El Jadida, Safi, Béni Mellal, Laâyoune, Dakhla, Nador, Settat, Berrechid</p></details>
+</section>
+
+<footer><h2>Fati Immobilier</h2><p>+212 7 04 44 78 56</p>
+<a style="background:#E1306C" href="https://www.instagram.com/fati__immobilier">📸 Instagram</a>
+<a style="background:#1877F2" href="https://www.facebook.com/profile.php?id=61594419502970">👍 Facebook</a>
+<a class="wa" href="https://wa.me/212704447856">💬 WhatsApp Direct</a></footer>
+
+<script>
+let mode='';
+let biens=[
+{titre:"Appartement moderne - Exemple",type:"Appartement",mode:"Vente",ville:"Casablanca",quartier:"Maârif",prix:1500000,surface:95,img:"https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800"},
+{titre:"Villa de luxe - Exemple",type:"Villa",mode:"Vente",ville:"Bouskoura",quartier:"Ville Verte",prix:6000000,surface:350,img:"https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800"},
+{titre:"Terrain - Exemple",type:"Terrain",mode:"Vente",ville:"Dar Bouazza",quartier:"",prix:2000000,surface:500,img:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800"},
+{titre:"Dépôt - Exemple",type:"Dépôt",mode:"Vente",ville:"Casablanca",quartier:"Aïn Sebaâ",prix:4000000,surface:800,img:"https://images.unsplash.com/photo-1553413077-190dd305871c?w=800"},
+{titre:"Appartement meublé - Exemple",type:"Appartement",mode:"Location",ville:"Casablanca",quartier:"Bourgogne",prix:7000,surface:80,img:"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800"},
+{titre:"Villa - Exemple",type:"Villa",mode:"Location",ville:"Dar Bouazza",quartier:"",prix:25000,surface:400,img:"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800"}
+];
+function afficher(list){
+document.getElementById('grid').innerHTML=list.map(b=>`
+<div class="card"><img src="${b.img}"><div>
+<span class="tag">${b.type} - ${b.mode}</span><h3>${b.titre}</h3>
+<p>📍 ${b.ville} ${b.quartier?'/ '+b.quartier:''}</p>
+<p>📐 ${b.surface} m²</p>
+<p class="price">${b.prix.toLocaleString()} MAD ${b.mode=='Location'?'/ mois':''}</p>
+<a href="https://wa.me/212704447856?text=Bonjour, je suis intéressé par: ${encodeURIComponent(b.titre)}" style="color:#8d5a2b;font-weight:bold">💬 Demander sur WhatsApp</a>
+</div></div>`).join('');
+document.getElementById('rien').style.display=list.length?'none':'block';
+}
+function tab(btn,m){mode=m;document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));btn.classList.add('on');chercher();}
+function chercher(){
+let type=document.getElementById('type').value,ville=document.getElementById('ville').value;
+let q=document.getElementById('quartier').value.toLowerCase();
+let budget=+document.getElementById('budget').value||Infinity;
+let surf=+document.getElementById('surface').value||0;
+afficher(biens.filter(b=>
+(!mode||b.mode==mode||b.type==mode)&&(!type||b.type==type)&&(!ville||b.ville==ville)
+&&b.quartier.toLowerCase().includes(q)&&b.prix<=budget&&b.surface>=surf));
+document.getElementById('biens').scrollIntoView({behavior:'smooth'});
+}
+afficher(biens);
+</script></body></html>
