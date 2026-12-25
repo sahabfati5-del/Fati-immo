@@ -2,6 +2,7 @@
 <html lang="fr"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fati Immobilier</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Georgia,Arial;background:#f5efe3;color:#3e2723}
 header{background:#3b2416;color:#e8d5b5;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:9}
@@ -23,7 +24,11 @@ label{font-size:13px;font-weight:bold}select,input{width:100%;padding:13px;borde
 .sec{padding:35px 16px;text-align:center}.sec h2{color:#5d3a1a}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;max-width:1100px;margin:auto}
 .card{background:#fffaf0;border-radius:18px;overflow:hidden;box-shadow:0 5px 20px #0002;text-align:left;font-family:Arial}
-.card img{width:100%;height:200px;object-fit:cover}.card div{padding:15px}
+.gal{position:relative}.gal img{width:100%;height:200px;object-fit:cover;display:block}
+.gal button{position:absolute;top:50%;transform:translateY(-50%);background:#0009;color:#fff;border:0;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer}
+.prev{left:8px}.next{right:8px}
+.count{position:absolute;bottom:8px;right:8px;background:#0009;color:#fff;padding:3px 10px;border-radius:20px;font-size:12px}
+.card .body{padding:15px}
 .price{color:#8d5a2b;font-weight:bold;font-size:19px}.tag{background:#8d5a2b;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px}
 footer{background:#3b2416;color:#fff;text-align:center;padding:35px 15px;font-family:Arial}
 footer a{color:#fff;text-decoration:none;display:inline-block;margin:6px;padding:12px 18px;border-radius:10px;font-weight:bold}
@@ -55,9 +60,9 @@ details{background:#fffaf0;margin:8px auto;max-width:700px;padding:14px;border-r
 <button onclick="tab(this,'Terrain')">Terrains</button>
 </div>
 <div class="f">
-<div><label>Type de bien</label><select id="type"><option value="">Tous les types</option><option>Appartement</option><option>Villa</option><option>Terrain</option><option>Dépôt</option><option>Maison</option></select></div>
-<div><label>Ville</label><select id="ville"><option value="">Toutes les villes (Maroc)</option><option>Casablanca</option><option>Bouskoura</option><option>Rabat</option><option>Marrakech</option><option>Tanger</option><option>Agadir</option><option>Fès</option><option>Meknès</option><option>Oujda</option><option>Kénitra</option><option>El Jadida</option><option>Mohammedia</option><option>Dar Bouazza</option></select></div>
-<div><label>Quartier / Secteur</label><input id="quartier" placeholder="Ex: Maârif, Anfa..."></div>
+<div><label>Type de bien</label><select id="type"><option value="">Tous les types</option><option>Appartement</option><option>Villa</option><option>Terrain</option><option>Bureau / Local</option></select></div>
+<div><label>Ville</label><select id="ville"><option value="">Toutes les villes (Maroc)</option><option>Casablanca</option><option>Bouskoura</option><option>Rabat</option><option>Marrakech</option><option>Tanger</option><option>Agadir</option><option>Fes</option><option>Meknes</option><option>Oujda</option><option>Kenitra</option><option>El Jadida</option><option>Mohammedia</option><option>Dar Bouazza</option></select></div>
+<div><label>Quartier / Secteur</label><input id="quartier" placeholder="Ex: Maarif, Anfa..."></div>
 <div><label>Budget max (MAD)</label><input id="budget" type="number" placeholder="ex: 6000000"></div>
 <div><label>Surface min (m²)</label><input id="surface" type="number" placeholder="ex: 120"></div>
 <div><label>&nbsp;</label><button class="go" onclick="chercher()">🔍 Rechercher</button></div>
@@ -80,22 +85,26 @@ details{background:#fffaf0;margin:8px auto;max-width:700px;padding:14px;border-r
 <a class="wa" href="https://wa.me/212704447856">💬 WhatsApp Direct</a></footer>
 
 <script>
-let mode='';
-let biens=[
-{titre:"Appartement moderne - Exemple",type:"Appartement",mode:"Vente",ville:"Casablanca",quartier:"Maârif",prix:1500000,surface:95,img:"https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800"},
-{titre:"Villa de luxe - Exemple",type:"Villa",mode:"Vente",ville:"Bouskoura",quartier:"Ville Verte",prix:6000000,surface:350,img:"https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800"},
-{titre:"Terrain - Exemple",type:"Terrain",mode:"Vente",ville:"Dar Bouazza",quartier:"",prix:2000000,surface:500,img:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800"},
-{titre:"Dépôt - Exemple",type:"Dépôt",mode:"Vente",ville:"Casablanca",quartier:"Aïn Sebaâ",prix:4000000,surface:800,img:"https://images.unsplash.com/photo-1553413077-190dd305871c?w=800"},
-{titre:"Appartement meublé - Exemple",type:"Appartement",mode:"Location",ville:"Casablanca",quartier:"Bourgogne",prix:7000,surface:80,img:"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800"},
-{titre:"Villa - Exemple",type:"Villa",mode:"Location",ville:"Dar Bouazza",quartier:"",prix:25000,surface:400,img:"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800"}
-];
+const sb=supabase.createClient('https://syffsncoyzubfogjbqya.supabase.co','sb_publishable_9I45CoZ_SnXN4RV10vsQnA_h93hJlS0');
+let mode='',biens=[];
+const TYPES={vente:['Appartement','Vente'],location:['Appartement','Location'],terrain:['Terrain','Vente'],villa:['Villa','Vente'],bureau:['Bureau / Local','Vente']};
+async function charger(){
+const{data}=await sb.from('biens').select('*').order('created_at',{ascending:false});
+biens=(data||[]).map(b=>{const t=TYPES[b.type]||['Appartement','Vente'];return{titre:b.titre||'',type:t[0],mode:t[1],ville:b.ville||'',quartier:b.quartier||'',prix:+b.prix||0,surface:+b.surface||0,desc:b.description||'',imgs:(b.image_url||'').split('|').filter(Boolean),i:0}});
+afficher(biens);
+}
+function nav(btn,d){const card=btn.closest('.card');const b=biens[+card.dataset.k];b.i=(b.i+d+b.imgs.length)%b.imgs.length;card.querySelector('.gal img').src=b.imgs[b.i];card.querySelector('.count').textContent=(b.i+1)+' / '+b.imgs.length}
 function afficher(list){
 document.getElementById('grid').innerHTML=list.map(b=>`
-<div class="card"><img src="${b.img}"><div>
+<div class="card" data-k="${biens.indexOf(b)}">
+<div class="gal"><img src="${b.imgs[0]||'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800'}">
+${b.imgs.length>1?`<button class="prev" onclick="nav(this,-1)">‹</button><button class="next" onclick="nav(this,1)">›</button><span class="count">1 / ${b.imgs.length}</span>`:''}
+</div><div class="body">
 <span class="tag">${b.type} - ${b.mode}</span><h3>${b.titre}</h3>
 <p>📍 ${b.ville} ${b.quartier?'/ '+b.quartier:''}</p>
-<p>📐 ${b.surface} m²</p>
-<p class="price">${b.prix.toLocaleString()} MAD ${b.mode=='Location'?'/ mois':''}</p>
+${b.surface?`<p>📐 ${b.surface} m²</p>`:''}
+${b.desc?`<p>${b.desc}</p>`:''}
+<p class="price">${b.prix?b.prix.toLocaleString()+' MAD'+(b.mode=='Location'?' / mois':''):'Prix sur demande'}</p>
 <a href="https://wa.me/212704447856?text=Bonjour, je suis intéressé par: ${encodeURIComponent(b.titre)}" style="color:#8d5a2b;font-weight:bold">💬 Demander sur WhatsApp</a>
 </div></div>`).join('');
 document.getElementById('rien').style.display=list.length?'none':'block';
@@ -108,8 +117,8 @@ let budget=+document.getElementById('budget').value||Infinity;
 let surf=+document.getElementById('surface').value||0;
 afficher(biens.filter(b=>
 (!mode||b.mode==mode||b.type==mode)&&(!type||b.type==type)&&(!ville||b.ville==ville)
-&&b.quartier.toLowerCase().includes(q)&&b.prix<=budget&&b.surface>=surf));
+&&b.quartier.toLowerCase().includes(q)&&(!b.prix||b.prix<=budget)&&b.surface>=surf));
 document.getElementById('biens').scrollIntoView({behavior:'smooth'});
 }
-afficher(biens);
+charger();
 </script></body></html>
